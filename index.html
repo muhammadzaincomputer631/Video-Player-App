@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Video Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-play-circle"></i> Video Player</h1>
+            <div class="file-input-container">
+                <input type="file" id="videoFile" accept="video/*" hidden>
+                <button class="btn-upload" onclick="document.getElementById('videoFile').click()">
+                    <i class="fas fa-upload"></i> Upload Video
+                </button>
+            </div>
+        </header>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <video id="videoPlayer" preload="metadata">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <div class="video-overlay">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <div class="play-button-overlay">
+                        <button class="play-btn-large">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="video-controls">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-filled"></div>
+                            <div class="progress-handle"></div>
+                        </div>
+                        <div class="time-tooltip">0:00</div>
+                    </div>
+                    
+                    <div class="controls-row">
+                        <div class="controls-left">
+                            <button class="control-btn play-pause">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="control-btn volume-btn">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <div class="volume-container">
+                                <input type="range" class="volume-slider" min="0" max="100" value="100">
+                            </div>
+                            <div class="time-display">
+                                <span class="current-time">0:00</span> / 
+                                <span class="duration">0:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="controls-right">
+                            <button class="control-btn speed-btn">
+                                <span class="speed-text">1x</span>
+                            </button>
+                            <div class="speed-menu">
+                                <div class="speed-option" data-speed="0.5">0.5x</div>
+                                <div class="speed-option" data-speed="0.75">0.75x</div>
+                                <div class="speed-option active" data-speed="1">1x</div>
+                                <div class="speed-option" data-speed="1.25">1.25x</div>
+                                <div class="speed-option" data-speed="1.5">1.5x</div>
+                                <div class="speed-option" data-speed="2">2x</div>
+                            </div>
+                            <button class="control-btn fullscreen-btn">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="playlist-container">
+            <h3><i class="fas fa-list"></i> Playlist</h3>
+            <div class="playlist" id="playlist">
+                <div class="playlist-item sample-video" data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4">
+                    <div class="playlist-thumbnail">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-title">Big Buck Bunny</div>
+                        <div class="playlist-duration">Sample Video</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
